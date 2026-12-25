@@ -141,6 +141,22 @@ Keyboard fallbacks on the bench screen: **Space** mute · **← →** steps · *
 
 Lab data (protocols, logged values, transcripts, notebook entries) stays in this browser's local storage. Audio is sent to AssemblyAI only for the live voice session, and pasted protocol text only for parsing. The API key never leaves the server; the browser only gets single-use tokens that expire in 120 seconds. There are no accounts, databases or cloud storage.
 
+## How it was built
+
+**1. Testing the voice API.** A small probe script checked how the API really behaves. Several things differed from the original plan, and they are listed in the next section.
+
+**2. A conversation loop.** Microphone, playback and connection were built first, with a debug screen.
+
+**3. Protocols.** Pasted text is turned into steps by a language model, then checked for missing quantities. If something is lost, a simpler rule-based method is used.
+
+**4. The app keeps the record.** The agent can only change data through a fixed set of tools. Mistakes are marked as void, not deleted, so the history stays complete.
+
+**5. Timers and the notebook.** Timers wait for a pause before speaking. The final entry is produced from the log by ordinary code, not written by the AI.
+
+**6. When things go wrong.** Reconnecting, reloading the page and hour-long sessions were handled next, because an experiment can't be paused.
+
+**7. Fixes from speaking to it.** Live use showed that a correction could cancel the wrong reading when one measurement was spoken in two parts, and that interruptions were sometimes ignored. Both were fixed.
+
 ## What we learned about the API (and changed from the brief)
 
 The build follows the brief except where the live API behaved differently. Everything below was verified with probes; details are in [NOTES.md](NOTES.md).
